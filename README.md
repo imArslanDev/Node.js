@@ -1,34 +1,32 @@
-# Node.js - Notes & Practical Examples
+# Node.js - Practical Examples
 
-Course notes and hands-on practice covering Node.js runtime fundamentals, event-driven architecture, core modules, streams, and native HTTP server handling.
+Hands-on Node.js practice scripts covering core modules, modular code organization, package management, streams, directory operations, native HTTP servers, and event-driven patterns.
 
-## Topics Covered
+## Modules & Practice Areas
 
-### 1. Runtime & Architecture
-- **Node.js Overview:** Running JavaScript outside the browser on Google Chrome's V8 engine for server-side and network applications.
-- **Key Features & Use Cases:** Asynchronous event-driven execution, single-threaded scalability, NPM ecosystem, cross-platform support, web apps, APIs, real-time apps, microservices, and serverless workloads.
-- **Single-Threaded Event-Driven Execution:** Managing concurrent operations without blocking execution.
-- **Event Loop Phases:** Timers (`setTimeout`, `setInterval`), pending callbacks, poll, check (`setImmediate`), and close callbacks.
-- **Non-Blocking I/O:** Moving on to other work while waiting on external operations such as database queries or file reads.
-- **V8 Engine:** Translating JavaScript into machine code via Just-In-Time (JIT) compilation and handling automatic garbage collection.
+1. **`01-Core-Module-Basics`** — Working with built-in Node.js modules (`fs`, `http`, `path`, `os`, `url`, `crypto`, etc.)
+2. **`02-Custom-Modules`** — Splitting logic into reusable, maintainable modules
+3. **`03-NPM-Pacakges`** — Installing dev dependencies (`--save-dev`), updating, and uninstalling packages *(note: folder name as in repo)*
+4. **`04-File-System-Streams`** — Chunked data processing with Readable, Writable, Duplex, Transform, and piped streams
+5. **`05-Directories`** — Creating, reading, checking, renaming, inspecting, watching, and deleting directories, plus handling `ENOENT`
+6. **`06-Handle-HTTP-Request`** — Native HTTP server setup, `req`/`res` handling, `GET`/`POST` requests, query params, headers, routing, middleware-style flow, and URL-encoded form data
+7. **`07-Event-Emitters`** — Custom events with `EventEmitter`, multiple/removed listeners, and error handling
 
-### 2. Modules & NPM
-- **Module Types:** Core/built-in modules, third-party packages, and custom modules for organizing code across routes, utilities, and configuration.
-- **Core Modules:** `fs` (File System), `http`, `path`, `os`, `url`, `crypto`, and `events`.
-- **NPM Commands & Flags:** Installing dev dependencies (`npm install <pkg> --save-dev`), updating packages (`npm update <pkg>`), and removing packages (`npm uninstall <pkg>`).
+## Key Focus Areas
 
-### 3. File System, Streams & Directories
-- **Streams:** Processing data in chunks to reduce memory overhead across Readable, Writable, Duplex, and Transform streams, including piping streams.
-- **Directory Operations:** Creating (`fs.mkdir`, `fs.mkdirSync`), reading (`fs.readdir`), checking existence (`fs.existsSync`, `fs.access`), removing (`fs.rmdir`, `fs.rmdirSync`), renaming (`fs.rename`), inspecting (`fs.stat`), and watching (`fs.watch`) directories, plus handling `ENOENT` ("No such file or directory") errors.
+- **Non-blocking I/O & Streams:** Handling chunked data and asynchronous operations without blocking execution or inflating memory usage.
+- **Modular Structure:** Separating concerns across core, custom, and third-party modules.
+- **Request Lifecycle & Events:** Processing HTTP requests/responses and managing custom event listeners and error cases cleanly.
 
-### 4. HTTP Server, Routing & Events
-- **HTTP Requests & Responses:** Working with `req` (`method`, `url`, `headers`, `data` and `end` stream events) and `res` (`writeHead`, `write`, `end`).
-- **Request Handling:** Handling `GET` and `POST` requests, parsing query parameters, setting response headers, and reading URL-encoded form data.
-- **Routing & Middleware Pattern:** Basic routes, dynamic routes, and middleware-style request processing before final handlers.
-- **Event Emitters (`events`):** Creating custom events, attaching multiple listeners, removing listeners, and handling event errors.
+## Repository Structure
 
-## Key Takeaways
-
-- **Non-blocking flow beats thread-per-request for I/O:** Offloading or deferring I/O keeps the single thread responsive under concurrent requests.
-- **Streaming prevents memory spikes:** Reading and piping large payloads in chunks avoids loading entire datasets into memory at once.
-- **Explicit error handling is essential:** File operations (`ENOENT`), HTTP streams, and `EventEmitter` instances require deliberate error handling so failures do not go unhandled.
+```text
+Node.js/
+├── 01-Core-Module-Basics/
+├── 02-Custom-Modules/
+├── 03-NPM-Pacakges/
+├── 04-File-System-Streams/
+├── 05-Directories/
+├── 06-Handle-HTTP-Request/
+├── 07-Event-Emitters/
+└── README.md
